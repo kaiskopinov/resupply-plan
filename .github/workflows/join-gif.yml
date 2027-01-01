@@ -1,0 +1,21 @@
+name: join-gif
+on:
+  push:
+    branches: [main]
+    paths: ['plan-preview-kai.gif.part3']
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat plan-preview-kai.gif.part1 plan-preview-kai.gif.part2 plan-preview-kai.gif.part3 > plan-preview-kai.gif
+          echo "836b0055c2c1c94216445aa735db0508fdfdb1d400feb5258267b7b62dc96623  plan-preview-kai.gif" | sha256sum -c -
+          rm plan-preview-kai.gif.part1 plan-preview-kai.gif.part2 plan-preview-kai.gif.part3 .github/workflows/join-gif.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add exact plan-preview-kai.gif (joined parts)"
+          git push
